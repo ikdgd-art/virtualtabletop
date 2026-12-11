@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vtt
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vtt
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: vtt
+    spec:
+      containers:
+        - name: vtt
+          image: virtualtabletop:IMAGE_TAG
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8272
+          readinessProbe:
+            httpGet:
+              path: /fonts.css
+              port: 8272
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /fonts.css
+              port: 8272
+            initialDelaySeconds: 60
+            periodSeconds: 10

@@ -1,0 +1,17 @@
+name: vtt
+services:
+  virtualtabletop:
+    build: .
+    image: virtualtabletop:${TAG:-latest}
+    ports:
+      - "8272:8272"
+    volumes:
+      - vtt-save:/app/save
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8272/fonts.css"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+volumes:
+  vtt-save:
