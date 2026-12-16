@@ -7,11 +7,10 @@ pipeline {
   }
   stages {
     stage('Build image') {
-      steps { 
-      sh 'do sh 'echo "Prueba Parte 4: Jenkinsfile desde Git"'
-      sh 'docker compose build'cker compose build'
+      steps {
+        sh 'echo Prueba Parte 4 Jenkinsfile desde Git'
+        sh 'docker compose build'
       }
-      
     }
     stage('Redeploy with Docker') {
       steps {
@@ -27,6 +26,7 @@ pipeline {
         sh 'sed "s/IMAGE_TAG/${BUILD_NUMBER}/" k8s/deployment.yaml | kubectl apply -f -'
         sh 'kubectl apply -f k8s/service.yaml'
         sh 'kubectl rollout status deployment/vtt --timeout=120s'
+        sh 'docker image prune -f || true'
       }
     }
   }
