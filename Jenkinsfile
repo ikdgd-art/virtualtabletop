@@ -7,7 +7,11 @@ pipeline {
   }
   stages {
     stage('Build image') {
-      steps { sh 'docker compose build' }
+      steps { 
+      sh 'do sh 'echo "Prueba Parte 4: Jenkinsfile desde Git"'
+      sh 'docker compose build'cker compose build'
+      }
+      
     }
     stage('Redeploy with Docker') {
       steps {
